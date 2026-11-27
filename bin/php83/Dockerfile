@@ -158,7 +158,8 @@ xvfb && \
 
 # Install symfony cli
 RUN curl -sS https://get.symfony.com/cli/installer | bash
-RUN mv /root/.symfony5/bin/symfony /usr/local/bin/symfony
+# Remove the installer's legacy ~/.symfony5 directory: since v5.17.0 the CLI warns while it exists
+RUN mv /root/.symfony5/bin/symfony /usr/local/bin/symfony && rm -rf /root/.symfony5
 
 EXPOSE 8080
 
